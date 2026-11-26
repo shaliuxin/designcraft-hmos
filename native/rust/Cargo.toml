@@ -1,6 +1,6 @@
 [package]
 name = "designcraft-hmos"
-version = "0.21.0"
+version = "0.21.1"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 publish = false
@@ -47,15 +47,20 @@ egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "6d518f
 winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
 # wgpu-hal：鸿蒙 GLES 需 uniform-block 修补，沿用已验证的同一 30.0.1 目录。
 wgpu-hal = { path = "../../third_party/wgpu-hal-30.0.1" }
-# craft-libs 的 hayro / krilla：上游 craft-pdf 用 rev 30a568b，必须同 rev 的 patch 否则
-# 解析到 crates.io 的旧版 hayro/krilla，字段/API 对不上（E0560 / E0599）。
-krilla = { git = "https://github.com/storytold/craft-libs", rev = "30a568b97fa2927d2217f98ba9c799bc76102144", version = "=0.8.2" }
-hayro = { git = "https://github.com/storytold/craft-libs", rev = "30a568b97fa2927d2217f98ba9c799bc76102144", version = "=0.7.1" }
-hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "30a568b97fa2927d2217f98ba9c799bc76102144", version = "=0.7.0" }
-hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "30a568b97fa2927d2217f98ba9c799bc76102144", version = "=0.7.2" }
-hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "30a568b97fa2927d2217f98ba9c799bc76102144", version = "=0.3.0" }
-hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "30a568b97fa2927d2217f98ba9c799bc76102144", version = "=0.1.0" }
-hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "30a568b97fa2927d2217f98ba9c799bc76102144", version = "=0.1.0" }
+# craft-libs 的 hayro / krilla / vello：v0.21.1 上游把 craft-libs 全家 rev 提到 33be35625e，
+# 必须同 rev 的 patch 否则解析到 crates.io 的旧版 hayro/krilla（字段/API 对不上，E0560/E0599），
+# 或 vello_* 落回 crates.io 的另一份（两份 vello 类型分裂）。vello_cpu 是 CPU 软光栅（canvas/导出），
+# 不依赖 GPU，与鸿蒙 GLES 的 wgpu-hal 补丁互不冲突。
+krilla = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", version = "=0.8.2" }
+hayro = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", version = "=0.7.1" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", version = "=0.7.0" }
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", version = "=0.7.2" }
+hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", version = "=0.3.0" }
+hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", version = "=0.1.0" }
+hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", version = "=0.1.0" }
+vello_common = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+vello_cpu = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+linesweeper = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
 
 # thin LTO + codegen-units=1 压缩体积（对齐 VectorCraft 经验：-52%），保留全部 FFI 符号。
 [profile.release]
