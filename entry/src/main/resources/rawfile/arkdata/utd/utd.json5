@@ -1,0 +1,18 @@
+{
+  "UniformDataTypeDeclarations": [
+    {
+      "TypeId": "io.github.shaliuxin.designcraft.hmos.project",
+      "BelongingToTypes": [
+        "general.file"
+      ],
+      "FilenameExtensions": [
+        ".fcproj"
+      ],
+      "MIMETypes": [
+        "application/x-designcraft-project"
+      ],
+      "Description": "DesignCraft project",
+      "ReferenceURL": ""
+    }
+  ]
+}
