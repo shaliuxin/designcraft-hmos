@@ -1265,7 +1265,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-color"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "craft-cms",
  "kurbo",
@@ -1275,7 +1275,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-compose"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "designcraft-color",
  "designcraft-doc",
@@ -1294,7 +1294,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-doc"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "chrono",
  "designcraft-color",
@@ -1306,7 +1306,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-engine"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "caseless",
  "craft-atomic",
@@ -1345,7 +1345,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-epub"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "craft-epub",
  "craft-mime",
@@ -1355,7 +1355,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-fonts"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "core-text",
  "harfrust 0.13.3",
@@ -1368,7 +1368,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-format"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "craft-designcraft-format",
  "designcraft-doc",
@@ -1376,7 +1376,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-geom"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "flo_curves",
  "kurbo",
@@ -1387,7 +1387,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-hmos"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "designcraft-engine",
  "designcraft-ui-egui",
@@ -1404,7 +1404,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-idml"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "craft-file-formats",
  "craft-idml",
@@ -1419,7 +1419,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-images"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "craft-cms",
  "craft-eps",
@@ -1439,7 +1439,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-pdf"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "chrono",
  "craft-cms",
@@ -1461,7 +1461,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-pptx"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "chrono",
  "craft-image-codecs",
@@ -1479,7 +1479,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-render"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "bytemuck",
  "craft-image-codecs",
@@ -1499,7 +1499,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-textimport"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "craft-docx",
  "craft-file-formats",
@@ -1513,7 +1513,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-tools"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "designcraft-color",
  "designcraft-compose",
@@ -1525,7 +1525,7 @@ dependencies = [
 
 [[package]]
 name = "designcraft-ui-egui"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "craft-dialogs",
  "craft-file-formats",

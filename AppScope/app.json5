@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "io.github.shaliuxin.designcraft.hmos",
     "vendor": "designcraft-hmos",
-    "versionCode": 2101,
-    "versionName": "0.21.1",
+    "versionCode": 2200,
+    "versionName": "0.22.0",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }

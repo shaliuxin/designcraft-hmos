@@ -613,8 +613,8 @@ fn services(files: &str) -> Services {
         clipboard_change: None,
         window_frame: None,
         pointer: None,
-        // v0.21.1 新增字段。鸿蒙打开走 open_async/inbox（ArkTS 选择器落沙箱），不启用上游
-        // 新的「后台读文件」路径（app.open_document / designcraft_engine::io::is_file），
+        // v0.21.1 引入、v0.22.0 仍在的字段。鸿蒙打开走 open_async/inbox（ArkTS 选择器落沙箱），
+        // 不启用上游的「后台读文件」路径（app.open_document / designcraft_engine::io::is_file），
         // 保持与 v0.21.0 一致的打开流程，避免引入未验证的分支。
         open_in_background: false,
     }
