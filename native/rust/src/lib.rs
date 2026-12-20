@@ -31,7 +31,7 @@ mod input;
 mod locale;
 mod render;
 
-use designcraft_ui_egui::{DesignApp, Services, UiState};
+use designcraft_ui_egui::{DesignApp, Services};
 use std::{
     sync::{
         Arc, Mutex, OnceLock, mpsc,
@@ -562,7 +562,9 @@ fn editor_frame(ctx: &egui::Context, app: &mut DesignApp, raw: egui::RawInput) -
 /// - open_async + inbox：打开文件走此通道（ArkTS 落沙箱后推 inbox）。
 /// - download：设 Some 让 ask_save 直接 then(name)，避免 craft-dialogs 的 Unavailable 报错。
 #[cfg(target_env = "ohos")]
-fn services(files: &str) -> Services {
+fn services(_files: &str) -> Services {
+    // v0.23.0：files 目录参数当前无消费方（recovery_dir 在调用侧 line 300 已单独设置，
+    // 打开/保存均走 ArkTS 选择器通道）；保留参数位以对齐未来上游可能的沙箱路径需求。
     let inbox = Arc::new(Mutex::new(Vec::new()));
     Services {
         read: Some(Box::new(|p: &str| std::fs::read(p).map_err(|e| e.to_string()))),
@@ -610,10 +612,19 @@ fn services(files: &str) -> Services {
         })),
         clipboard_text: None,
         clipboard_image: None,
-        clipboard_change: None,
+        // v0.23.0：clipboard_change 已被 clipboard_write/clipboard_own/clipboard_objects 取代，
+        // 新增 pick_folder/open_path/clipboard_svg/screen_capture 均为 Option；鸿蒙宿主一律置
+        // None（与 v0.22.0  posture 一致：剪贴板/文件夹/截屏能力不接线，上游自行降级）。
+        pick_folder: None,
+        open_path: None,
+        clipboard_svg: None,
+        clipboard_write: None,
+        clipboard_own: None,
+        clipboard_objects: None,
+        screen_capture: None,
         window_frame: None,
         pointer: None,
-        // v0.21.1 引入、v0.22.0 仍在的字段。鸿蒙打开走 open_async/inbox（ArkTS 选择器落沙箱），
+        // v0.21.1 引入、v0.22.0/v0.23.0 仍在的字段。鸿蒙打开走 open_async/inbox（ArkTS 选择器落沙箱），
         // 不启用上游的「后台读文件」路径（app.open_document / designcraft_engine::io::is_file），
         // 保持与 v0.21.0 一致的打开流程，避免引入未验证的分支。
         open_in_background: false,

@@ -2,12 +2,12 @@
 
 把 [DesignCraft](https://github.com/storytold/designcraft)（纯 Rust + egui 的视频剪辑器）移植到 **HarmonyOS**，产出可在真机安装运行的 DevEco Studio 工程与签名 `.hap`。
 
-- **移植对象**：`storytold/designcraft` workspace `0.20.1`（tag `v0.20.1`），上游源码以 path 依赖方式引入，**不 patch 上游**
-- **应用标识**：显示名 `DesignCraft`；`versionName` `0.20.1`、`versionCode` `2001`；`bundleName` `io.github.shaliuxin.designcraft.hmos`
+- **移植对象**：`storytold/designcraft` workspace `0.23.0`（tag `v0.23.0`，commit `e5000ffe`），上游源码以 path 依赖方式引入，**不 patch 上游**（save-fix 例外 2 处：`menus/export.rs`、`menus/run.rs`）
+- **应用标识**：显示名 `DesignCraft`；`versionName` `0.23.0`、`versionCode` `2300`；`bundleName` `io.github.shaliuxin.designcraft.hmos`
 - **目标平台**：HarmonyOS 6 / API 26 / aarch64（真机 HPR-W72，2in1 PC，设备 `46G0225429001073`）
-- **交付包**：`entry/build/default/outputs/default/entry-default-signed.hap`（v0.20.1：117,024,892 字节，签名 HAP；交付副本 `OneDrive\HAP\DesignCraft-0.20.1.hap`）
+- **交付包**：`entry/build/default/outputs/default/entry-default-signed.hap`（v0.23.0：298,012,278 字节，签名 HAP；交付副本 `OneDrive\HAP\DesignCraft-0.23.0.hap`）
 
-![DesignCraft 0.20.1 编辑器真机截图](./docs/designcraft-0.20.1.jpeg)
+![DesignCraft 0.23.0 欢迎屏真机截图](./docs/designcraft-0.23.0.jpeg)
 
 ---
 
@@ -28,7 +28,7 @@ FilmcraftApp (crates/ui-egui) + designcraft_engine::Session
 
 渲染走 **wgpu GLES 后端直绘鸿蒙 `NativeWindow`**，不经 eframe / winit 事件循环。宿主每帧构造 `egui::RawInput`、驱动 `app.logic()` + `app.ui()`，并把 `platform_output` 里的 IME、URL、Viewport 命令翻译成 ArkTS 能力。
 
-界面中文来自上游源码树内嵌的 `crates/ui-egui/src/i18n/zh-cn.tsv`（v0.20.1 仍在，且新增了 22 行翻译），不依赖 `CRAFT_I18N_DIR`；具体加载入口本轮未逐行核实。
+界面中文来自上游内嵌的 craft-i18n 表（v0.23.0 为 `crates/ui-egui/src/i18n/table.rs`，`&[(&str, [&str; 5])]` 且 index 4 = 简中，1697 条 100% 中文覆盖），不依赖 `CRAFT_I18N_DIR`；语言钩子为适配层 `app.ui.language = "zh"`。
 
 ---
 
@@ -251,3 +251,16 @@ controller 名，而 OHOS 把 memory 控制器挂在 `/dev/memcg`、`mountinfo` 
 > 出处（MLA）：「⭐ 关窗保存确认铁律」与「§15. 关窗保存守卫」，
 > *craft-鸿蒙移植通用检查清单.md*, 本地工作区 `C:/Users/mingh/WorkBuddy/2026-11-01-23-18-01/`,
 > 10–11 Nov. 2026.
+
+---
+
+## 上游升级记录（续：0.20.1 → 0.23.0）
+
+| 轮次 | 上游版本 | 日期 | 要点 |
+| --- | --- | --- | --- |
+| 1 | v0.21.0（`a354990`） | 2026-11-26 | 后台打开（`open_in_background`）、IDML 导入导出初版；`Services` 补必填字段 |
+| 2 | v0.21.1（`82e7799`） | 2026-11-26 | craft-libs rev `30a568b…`→`33be356…`；新增 vello CPU 软光栅栈；save-fix ×2 重应用 |
+| 3 | v0.22.0（`9b866e9`） | 2026-11-29 | IDML 保存、RTL 排版、hyphenation；i18n 切换上游内嵌中文表 |
+| 4 | **v0.23.0（`e5000ffe`）** | 2026-12-20 | 依赖 rev 全变更（craft-libs `4b2db88…`、egui `327a96f…`、winit `60d49be…`）；新增 craft-i18n/menu/ui-widgets/ui-panels/ui-shell/color-ui/theme/theme-store/behavior/host/window-sdk/automation/control/objects/proof/platform/font-catalog/ods/xls/markdown/nightly 等 crate；zip 3→9.8.2；`Services` +7/-1 字段；`RenderState` 私有字段致结构体字面量构造失效（适配层删除死代码 `egui_render_state`）；i18n REUSE（内嵌表 1697 条 100% 简中） |
+
+逐轮细节见 `移植报告.md` §13–§15。
